@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd2da;
+  --color-slate-400: #a4afbb;
+  --color-slate-500: #7d8997;
+  --color-slate-600: #556272;
+  --color-slate-700: #3d4958;
+  --color-slate-800: #252f3b;
+  --color-slate-900: #19212b;
+  --color-slate-950: #101720;
+
+  --color-blue-400: #c4d0dc;
+  --color-blue-500: #a6b8ca;
+  --color-blue-600: #344f6e;
+  --color-blue-700: #293e57;
+}
+
+@layer base {
+  :root {
+    --background: var(--color-slate-950);
+    --foreground: var(--color-slate-50);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-blue-500);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .section-kicker::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .minimal-card {
+    background: linear-gradient(145deg, rgb(25 33 43 / 80%), rgb(16 23 32 / 92%));
+    border: 1px solid rgb(125 137 151 / 22%);
+    border-radius: 1rem;
+    transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+  }
+
+  .hero-surface {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 78% 46%, rgb(52 79 110 / 17%), transparent 38%);
+  }
+
+  .hero-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(320px circle at var(--cursor-x, 70%) var(--cursor-y, 45%), rgb(166 184 202 / 17%), transparent 72%);
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  .hero-surface > .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .portrait-frame img {
+    transition: transform 220ms ease;
+  }
+
+  .interactive-link {
+    transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hero-surface:hover::after {
+      opacity: 0.65;
+    }
+
+    .minimal-card:hover {
+      border-color: rgb(166 184 202 / 70%);
+      box-shadow: 0 14px 36px rgb(0 0 0 / 16%);
+    }
+
+    .interactive-link:hover,
+    .contact-link:hover {
+      box-shadow: 0 10px 24px rgb(0 0 0 / 18%);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero-surface:hover::after {
+      opacity: 1;
+    }
+
+    .hero-surface .portrait-frame {
+      transform: translate3d(var(--portrait-x, 0px), var(--portrait-y, 0px), 0);
+      transition: transform 180ms ease-out;
+    }
+
+    .portrait-frame:hover img {
+      transform: scale(1.035);
+    }
+
+    .minimal-card-lift:hover,
+    .interactive-link:hover,
+    .contact-link:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .minimal-card {
+      transition: none;
+    }
+
+    .interactive-link {
+      transition: none;
+    }
+
+    .portrait-frame img {
+      transition: none;
+    }
+  }
+}
